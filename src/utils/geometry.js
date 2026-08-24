@@ -17,7 +17,6 @@ export function dot(a, b) {
 
 export function norm(v) {
   const l = Math.sqrt(dot(v, v));
-<<<<<<< HEAD
   // Prag za "nula vektor" namjerno je postavljen ekstremno nisko (blizu
   // najmanje pozitivne vrijednosti koju IEEE754 dvostruka preciznost moze
   // predstaviti bez potkoracenja), a ne na fiksnu vrijednost poput 1e-12.
@@ -26,9 +25,6 @@ export function norm(v) {
   // vektore kao da su nula, sprjecavajuci njihovu ispravnu normalizaciju -
   // vidi napomenu o numerickoj robustnosti (skalom zavisna tolerancija).
   return l < 1e-300 ? v : v.map((x) => x / l);
-=======
-  return l < 1e-12 ? v : v.map((x) => x / l);
->>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 }
 
 // Orient3D - osnova svih algoritama (Definicija 2.7.1 iz rada)
@@ -48,24 +44,14 @@ export function distToPlane(faceIndices, pts, p) {
   const [a, b, c] = faceIndices.map((i) => pts[i]);
   const n = cross(sub(b, a), sub(c, a));
   const l = Math.sqrt(dot(n, n));
-<<<<<<< HEAD
   if (l < 1e-300) return 0;
-=======
-  if (l < 1e-12) return 0;
->>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   return dot(n, sub(p, a)) / l;
 }
 
 // Da li je ploha vidljiva iz tacke (Definicija 2.8.2 iz rada)
-<<<<<<< HEAD
 export function isFaceVisible(face, pts, pIdx, eps = 0) {
   const [a, b, c] = face;
   return orient3D(pts[a], pts[b], pts[c], pts[pIdx]) > eps;
-=======
-export function isFaceVisible(face, pts, pIdx) {
-  const [a, b, c] = face;
-  return orient3D(pts[a], pts[b], pts[c], pts[pIdx]) > 0;
->>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 }
 
 // Pronalazak horizonta (Definicija 2.8.3 iz rada)
@@ -87,7 +73,6 @@ export function findHorizon(visibleFaces) {
     .map(([k]) => k.split(",").map(Number));
 }
 
-<<<<<<< HEAD
 function dist2(a, b) {
   const d = sub(a, b);
   return dot(d, d);
@@ -241,8 +226,6 @@ export function findInitialTetrahedron(pts, relFactor = 1e-9) {
   return { degenerate: false, a, b, c, d };
 }
 
-=======
->>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 // Generisanje random tacaka u [-1, 1]^3
 export function generateRandomPoints(n) {
   return Array.from({ length: n }, () => [
