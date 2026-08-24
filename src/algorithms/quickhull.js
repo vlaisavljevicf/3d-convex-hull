@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿import {
   orient3D,
   findHorizon,
@@ -6,6 +7,11 @@
 } from "../utils/geometry";
 
 const RELFACTOR = 1e-9;
+=======
+﻿import { orient3D, findHorizon } from "../utils/geometry";
+
+const EPS = 1e-9;
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
 function faceKey(f) {
   return [...f].sort((a, b) => a - b).join(",");
@@ -15,6 +21,7 @@ function signedDist(pts, face, pIdx) {
   return orient3D(pts[face[0]], pts[face[1]], pts[face[2]], pts[pIdx]);
 }
 
+<<<<<<< HEAD
 // hullVerts se uvijek izvodi direktno iz trenutno ŽIVIH ploha (liveFaces()),
 // umjesto da se prati kao zaseban skup koji se samo dodaje. Ovo garantuje da
 // statistike prikazane korisniku (broj tjemena, tačke unutar omotača) uvijek
@@ -27,6 +34,8 @@ function hullVertsFromFaces(faces) {
   return [...s];
 }
 
+=======
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 export function computeQuickhullSteps(points) {
   const pts = points;
   const n = pts.length;
@@ -53,6 +62,7 @@ export function computeQuickhullSteps(points) {
     hullVerts: [],
   });
 
+<<<<<<< HEAD
   // Tolerancija zavisna od skale ulaznih tacaka (dijagonale bounding-boxa)
   // umjesto fiksnog apsolutnog epsilona - vidi sekciju o numerickoj
   // robustnosti. orient3D ima dimenziju zapremine, pa tolerancija skalira
@@ -72,6 +82,30 @@ export function computeQuickhullSteps(points) {
     }[initTet.reason];
     steps.push({
       desc: `Nije moguce formirati 3D konveksni omotac - ${reasonText}.`,
+=======
+  let a = 0;
+  let b = 1;
+  let c = 2;
+  let d = 3;
+  let found = false;
+
+  outer: for (a = 0; a < n - 3; a++) {
+    for (b = a + 1; b < n - 2; b++) {
+      for (c = b + 1; c < n - 1; c++) {
+        for (d = c + 1; d < n; d++) {
+          if (Math.abs(orient3D(pts[a], pts[b], pts[c], pts[d])) > EPS) {
+            found = true;
+            break outer;
+          }
+        }
+      }
+    }
+  }
+
+  if (!found) {
+    steps.push({
+      desc: "Sve tacke su koplanarne.",
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       faces: [],
       visibleFaces: [],
       horizonEdges: [],
@@ -110,10 +144,16 @@ export function computeQuickhullSteps(points) {
   const outsideSets = initFaces.map(() => []);
   const deleted = new Set();
   const seenFaceKeys = new Set(initFaces.map(faceKey));
+<<<<<<< HEAD
   let lastAddedFaces = [];
 
   const liveFaces = () => faces.filter((_, k) => !deleted.has(k));
 
+=======
+  const hullVerts = new Set([a, b, c, d]);
+  let lastAddedFaces = [];
+
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   const inTetra = new Set([a, b, c, d]);
   for (let i = 0; i < n; i++) {
     if (inTetra.has(i)) {
@@ -133,10 +173,18 @@ export function computeQuickhullSteps(points) {
     visibleFaces: [],
     horizonEdges: [],
     activePoint: null,
+<<<<<<< HEAD
     hullVerts: hullVertsFromFaces(liveFaces()),
   });
 
   const queue = faces.map((_, i) => i).filter((fi) => outsideSets[fi].length > 0);
+=======
+    hullVerts: [...hullVerts],
+  });
+
+  const queue = faces.map((_, i) => i).filter((fi) => outsideSets[fi].length > 0);
+  const liveFaces = () => faces.filter((_, k) => !deleted.has(k));
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
   let iter = 0;
   const maxIter = n * n + 500;
@@ -171,7 +219,11 @@ export function computeQuickhullSteps(points) {
       visibleFaces: [face],
       horizonEdges: [],
       activePoint: farthest,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(liveFaces()),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     });
 
     const visibleIdx = faces
@@ -186,7 +238,11 @@ export function computeQuickhullSteps(points) {
       visibleFaces: visFaces.map((f) => [...f]),
       horizonEdges,
       activePoint: farthest,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(liveFaces()),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     });
 
     const orphans = [];
@@ -200,6 +256,10 @@ export function computeQuickhullSteps(points) {
       deleted.add(k);
     }
 
+<<<<<<< HEAD
+=======
+    hullVerts.add(farthest);
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     const newFaceIndices = [];
 
     for (const [u, v] of horizonEdges) {
@@ -236,7 +296,11 @@ export function computeQuickhullSteps(points) {
       visibleFaces: [],
       horizonEdges: [],
       activePoint: farthest,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(liveFaces()),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       lastFaces: lastAddedFaces,
     });
   }
@@ -247,7 +311,11 @@ export function computeQuickhullSteps(points) {
     visibleFaces: [],
     horizonEdges: [],
     activePoint: null,
+<<<<<<< HEAD
     hullVerts: hullVertsFromFaces(liveFaces()),
+=======
+    hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     lastFaces: lastAddedFaces,
     done: true,
   });

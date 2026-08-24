@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿import {
   orient3D,
   isFaceVisible,
@@ -17,13 +18,20 @@ function hullVertsFromFaces(faces) {
   faces.forEach((f) => f.forEach((v) => s.add(v)));
   return [...s];
 }
+=======
+﻿import { orient3D, isFaceVisible, findHorizon } from "../utils/geometry";
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
 export function computeIncrementalSteps(points) {
   const pts = points;
   const n = pts.length;
   const steps = [];
+<<<<<<< HEAD
   const RELFACTOR = 1e-9;
   const EPS = adaptiveOrientEps(pts, RELFACTOR);
+=======
+  const EPS = 1e-9;
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
   if (n < 4) {
     steps.push({
@@ -46,6 +54,7 @@ export function computeIncrementalSteps(points) {
     hullVerts: [],
   });
 
+<<<<<<< HEAD
   const initTet = findInitialTetrahedron(pts, RELFACTOR);
   let a, b, c, d;
 
@@ -59,6 +68,30 @@ export function computeIncrementalSteps(points) {
     }[initTet.reason];
     steps.push({
       desc: `Nije moguce formirati 3D konveksni omotac - ${reasonText}.`,
+=======
+  let a = 0;
+  let b = 1;
+  let c = 2;
+  let d = 3;
+  let foundInitial = false;
+
+  outer: for (a = 0; a < n - 3; a++) {
+    for (b = a + 1; b < n - 2; b++) {
+      for (c = b + 1; c < n - 1; c++) {
+        for (d = c + 1; d < n; d++) {
+          if (Math.abs(orient3D(pts[a], pts[b], pts[c], pts[d])) > EPS) {
+            foundInitial = true;
+            break outer;
+          }
+        }
+      }
+    }
+  }
+
+  if (!foundInitial) {
+    steps.push({
+      desc: "Sve tacke su koplanarne - nije moguce formirati 3D konveksni omotac.",
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       faces: [],
       visibleFaces: [],
       horizonEdges: [],
@@ -93,6 +126,10 @@ export function computeIncrementalSteps(points) {
     orientFace(b, d, c),
   ];
 
+<<<<<<< HEAD
+=======
+  const hullVerts = new Set([a, b, c, d]);
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   let lastAddedFaces = [];
 
   steps.push({
@@ -101,7 +138,11 @@ export function computeIncrementalSteps(points) {
     visibleFaces: [],
     horizonEdges: [],
     activePoint: null,
+<<<<<<< HEAD
     hullVerts: hullVertsFromFaces(faces),
+=======
+    hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   });
 
   for (let i = 0; i < n; i++) {
@@ -115,12 +156,20 @@ export function computeIncrementalSteps(points) {
       visibleFaces: [],
       horizonEdges: [],
       activePoint: i,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(faces),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     });
 
     const visibleIdx = faces
       .map((_, k) => k)
+<<<<<<< HEAD
       .filter((k) => isFaceVisible(faces[k], pts, i, EPS));
+=======
+      .filter((k) => isFaceVisible(faces[k], pts, i));
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     const visFaces = visibleIdx.map((k) => faces[k]);
 
     if (visFaces.length === 0) {
@@ -130,7 +179,11 @@ export function computeIncrementalSteps(points) {
         visibleFaces: [],
         horizonEdges: [],
         activePoint: i,
+<<<<<<< HEAD
         hullVerts: hullVertsFromFaces(faces),
+=======
+        hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       });
       continue;
     }
@@ -143,7 +196,11 @@ export function computeIncrementalSteps(points) {
       visibleFaces: visFaces.map((f) => [...f]),
       horizonEdges,
       activePoint: i,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(faces),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     });
 
     faces = faces.filter((_, k) => !visibleIdx.includes(k));
@@ -153,6 +210,10 @@ export function computeIncrementalSteps(points) {
       faces.push(f);
     }
     lastAddedFaces = newFaces;
+<<<<<<< HEAD
+=======
+    hullVerts.add(i);
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
     steps.push({
       desc: `Tacka ${i} dodana na omotac. Kreirano ${horizonEdges.length} novih ploha spajanjem horizonta sa tackom ${i}.`,
@@ -160,7 +221,11 @@ export function computeIncrementalSteps(points) {
       visibleFaces: [],
       horizonEdges: [],
       activePoint: i,
+<<<<<<< HEAD
       hullVerts: hullVertsFromFaces(faces),
+=======
+      hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       lastFaces: lastAddedFaces.map((f) => [...f]),
     });
   }
@@ -171,7 +236,11 @@ export function computeIncrementalSteps(points) {
     visibleFaces: [],
     horizonEdges: [],
     activePoint: null,
+<<<<<<< HEAD
     hullVerts: hullVertsFromFaces(faces),
+=======
+    hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     lastFaces: lastAddedFaces.map((f) => [...f]),
     done: true,
   });

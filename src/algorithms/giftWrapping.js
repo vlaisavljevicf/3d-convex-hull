@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿import {
   orient3D,
   sub,
@@ -8,6 +9,9 @@
   adaptiveOrientEps,
   computeScale,
 } from "../utils/geometry";
+=======
+﻿import { orient3D } from "../utils/geometry";
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 
 function dirEdgeKey(u, v) {
   return `${u},${v}`;
@@ -17,6 +21,7 @@ function faceKey(f) {
   return [...f].sort((a, b) => a - b).join(",");
 }
 
+<<<<<<< HEAD
 function hullVertsFromFaces(faces) {
   const s = new Set();
   faces.forEach((f) => f.forEach((v) => s.add(v)));
@@ -29,6 +34,11 @@ function hullVertsFromFaces(faces) {
 // potporna ploha jedinstven trougao). Tolerancija eps se prosljeđuje
 // spolja (zavisi od skale ulaznih tačaka - vidi adaptiveOrientEps).
 function pivotAroundEdge(pts, u, v, eps) {
+=======
+// Pivot oko usmjerene ivice (u->v): traži w takvo da su sve ostale tačke
+// na negativnoj strani ravni (u, v, w).
+function pivotAroundEdge(pts, u, v) {
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   const n = pts.length;
   let w = -1;
 
@@ -40,7 +50,11 @@ function pivotAroundEdge(pts, u, v, eps) {
       w = i;
       continue;
     }
+<<<<<<< HEAD
     if (orient3D(pts[u], pts[v], pts[w], pts[i]) > eps) {
+=======
+    if (orient3D(pts[u], pts[v], pts[w], pts[i]) > 0) {
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       w = i;
     }
   }
@@ -48,6 +62,7 @@ function pivotAroundEdge(pts, u, v, eps) {
   return w;
 }
 
+<<<<<<< HEAD
 // Nakon što je pronađena potporna ravan (u, v, w) pivotiranjem, provjerava
 // se da li postoje DODATNE tačke tačno (u granicama epsilon tolerancije) na
 // toj istoj ravni. Ako postoje, radi se o RAVNOM POLIGONALNOM LICU (npr.
@@ -207,6 +222,8 @@ function findInitialHullEdge(pts) {
   return [p0, p1];
 }
 
+=======
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
 export function computeGiftWrappingSteps(points) {
   const pts = points;
   const n = pts.length;
@@ -225,7 +242,11 @@ export function computeGiftWrappingSteps(points) {
   }
 
   steps.push({
+<<<<<<< HEAD
     desc: "Gift Wrapping (Jarvis March 3D): trazimo ekstremnu tacku i pocetnu ivicu omotaca.",
+=======
+    desc: "Gift Wrapping (Jarvis March 3D): trazimo pocetne tacke za tetraedar.",
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     faces: [],
     visibleFaces: [],
     horizonEdges: [],
@@ -233,6 +254,7 @@ export function computeGiftWrappingSteps(points) {
     hullVerts: [],
   });
 
+<<<<<<< HEAD
   // Tolerancije zavisne od skale ulaznih tacaka (dijagonale bounding-boxa),
   // umjesto fiksnog apsolutnog epsilona koji nije podjednako prikladan za
   // koordinate reda 10^-6, 1 i 10^6 (vidi sekciju o numerickoj robustnosti).
@@ -255,6 +277,28 @@ export function computeGiftWrappingSteps(points) {
     }[degenCheck.reason];
     steps.push({
       desc: `Nije moguce formirati 3D konveksni omotac - ${reasonText}.`,
+=======
+  const EPS = 1e-9;
+  let a = 0, b = 1, c = 2, d = 3;
+  let foundInitial = false;
+
+  outer: for (a = 0; a < n - 3; a++) {
+    for (b = a + 1; b < n - 2; b++) {
+      for (c = b + 1; c < n - 1; c++) {
+        for (d = c + 1; d < n; d++) {
+          if (Math.abs(orient3D(pts[a], pts[b], pts[c], pts[d])) > EPS) {
+            foundInitial = true;
+            break outer;
+          }
+        }
+      }
+    }
+  }
+
+  if (!foundInitial) {
+    steps.push({
+      desc: "Sve tacke su koplanarne - nije moguce formirati 3D konveksni omotac.",
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       faces: [],
       visibleFaces: [],
       horizonEdges: [],
@@ -265,6 +309,7 @@ export function computeGiftWrappingSteps(points) {
     return steps;
   }
 
+<<<<<<< HEAD
   // Unutrašnja referentna tačka - centroid SVIH ulaznih tačaka.
   const interior = pts
     .reduce(
@@ -279,11 +324,24 @@ export function computeGiftWrappingSteps(points) {
 
   function orijPloha(u, v, w, ref) {
     if (orient3D(pts[u], pts[v], pts[w], ref) > 0) {
+=======
+  // Unutrašnja tačka tetraedra — koristi se za orijentaciju ploha prema van
+  const interior = [
+    (pts[a][0] + pts[b][0] + pts[c][0] + pts[d][0]) / 4,
+    (pts[a][1] + pts[b][1] + pts[c][1] + pts[d][1]) / 4,
+    (pts[a][2] + pts[b][2] + pts[c][2] + pts[d][2]) / 4,
+  ];
+
+  // Orijentiraj plohu tako da normala pokazuje prema van od unutrašnje tačke
+  function orientFace(u, v, w) {
+    if (orient3D(pts[u], pts[v], pts[w], interior) > 0) {
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
       return [v, u, w];
     }
     return [u, v, w];
   }
 
+<<<<<<< HEAD
   const [su, sv, sw] = orijPloha(p0, p1Raw, p2, interior);
 
   const faces = [];
@@ -400,6 +458,39 @@ export function computeGiftWrappingSteps(points) {
     activePoint: null,
     hullVerts: hullVertsFromFaces(faces),
     lastFaces: faces.map((f) => [...f]),
+=======
+  // Počinjemo s jednom početnom plohom — red će otkriti sve ostale.
+  // Ne koristimo cijeli tetraedar kako red ivica ne bi odmah bio zatvoren.
+  const seedFace = orientFace(a, b, c);
+  const faces = [seedFace];
+  const hullVerts = new Set([a, b, c]);
+  const seenFaceKeys = new Set([faceKey(seedFace)]);
+
+  // Svaka ploha posjeduje 3 usmjerene ivice; obrnute ivice idu u red.
+  const processedDirEdges = new Set();
+  const edgeQueue = [];
+
+  const [su, sv, sw] = seedFace;
+  processedDirEdges.add(dirEdgeKey(su, sv));
+  processedDirEdges.add(dirEdgeKey(sv, sw));
+  processedDirEdges.add(dirEdgeKey(sw, su));
+
+    // Obrnute ivice u red — pivot će pronaći susjedne plohe
+  edgeQueue.push([sv, su]);
+  edgeQueue.push([sw, sv]);
+  edgeQueue.push([su, sw]);
+
+  let lastAddedFaces = [seedFace];
+
+  steps.push({
+    desc: `Pocetna ploha (${su}, ${sv}, ${sw}) formirana. Pocinjemo Gift Wrapping.`,
+    faces: faces.map((f) => [...f]),
+    visibleFaces: [seedFace],
+    horizonEdges: [],
+    activePoint: sw,
+    hullVerts: [...hullVerts],
+    lastFaces: [[...seedFace]],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   });
 
   const maxIter = n * n * 6 + 500;
@@ -408,7 +499,70 @@ export function computeGiftWrappingSteps(points) {
   while (edgeQueue.length > 0 && iter < maxIter) {
     iter++;
     const [u, v] = edgeQueue.shift();
+<<<<<<< HEAD
     processEdge(u, v);
+=======
+
+    if (processedDirEdges.has(dirEdgeKey(u, v))) {
+      continue;
+    }
+    processedDirEdges.add(dirEdgeKey(u, v));
+
+    const w = pivotAroundEdge(pts, u, v);
+    if (w === -1) {
+      continue;
+    }
+
+    // Ploha mora biti okrenuta prema van — unutrašnja tačka mora biti na negativnoj strani
+    if (orient3D(pts[u], pts[v], pts[w], interior) > 0) {
+      continue;
+    }
+
+    const fk = faceKey([u, v, w]);
+    if (seenFaceKeys.has(fk)) {
+      continue;
+    }
+    seenFaceKeys.add(fk);
+
+    const newFace = [u, v, w];
+    faces.push(newFace);
+    lastAddedFaces = [newFace];
+    hullVerts.add(u);
+    hullVerts.add(v);
+    hullVerts.add(w);
+
+    // Označi sve usmjerene ivice nove plohe kao obrađene
+    processedDirEdges.add(dirEdgeKey(u, v));
+    processedDirEdges.add(dirEdgeKey(v, w));
+    processedDirEdges.add(dirEdgeKey(w, u));
+
+    steps.push({
+      desc: `Ivica (${u} -> ${v}): pivot pronalazi tacku ${w}. Dodajemo plohu (${u}, ${v}, ${w}).`,
+      faces: faces.map((f) => [...f]),
+      visibleFaces: [newFace],
+      horizonEdges: [[u, v]],
+      activePoint: w,
+      hullVerts: [...hullVerts],
+      lastFaces: [[...newFace]],
+    });
+
+    // Dodaj obrnute ivice u red za daljnje otkrivanje
+    for (const [p, q] of [[v, u], [w, v], [u, w]]) {
+      if (!processedDirEdges.has(dirEdgeKey(p, q))) {
+        edgeQueue.push([p, q]);
+      }
+    }
+
+    steps.push({
+      desc: `Ploha (${u}, ${v}, ${w}) dodana u omotac. Nove ivice dodane u red.`,
+      faces: faces.map((f) => [...f]),
+      visibleFaces: [],
+      horizonEdges: [],
+      activePoint: w,
+      hullVerts: [...hullVerts],
+      lastFaces: [[...newFace]],
+    });
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
   }
 
   steps.push({
@@ -417,7 +571,11 @@ export function computeGiftWrappingSteps(points) {
     visibleFaces: [],
     horizonEdges: [],
     activePoint: null,
+<<<<<<< HEAD
     hullVerts: hullVertsFromFaces(faces),
+=======
+    hullVerts: [...hullVerts],
+>>>>>>> 0dbeb3eabdf6816296bf9fe401ef8262c37fe23e
     lastFaces: lastAddedFaces.map((f) => [...f]),
     done: true,
   });
